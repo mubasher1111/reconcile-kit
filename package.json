@@ -1,0 +1,56 @@
+{
+  "name": "reconcile-kit",
+  "version": "1.0.0",
+  "description": "Zero-dependency bank reconciliation: match bank statement entries with invoices or bills, with confidence scores and reasons. Reads Pakistani/South Asian bank statements (Dr/Cr, lakh amounts, DD/MM dates). Library, CLI and browser-ready.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "bin": {
+    "reconcile-kit": "bin/reconcile-kit.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "examples",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "samples": "node scripts/make-samples.js"
+  },
+  "keywords": [
+    "reconciliation",
+    "bank-reconciliation",
+    "bank-statement",
+    "invoices",
+    "accounting",
+    "bookkeeping",
+    "csv",
+    "matching",
+    "pakistan",
+    "pkr",
+    "receivables",
+    "payables"
+  ],
+  "author": "mubasher1111",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mubasher1111/reconcile-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mubasher1111/reconcile-kit/issues"
+  },
+  "homepage": "https://zexcart.site/reconcile-kit/",
+  "engines": {
+    "node": ">=18.3"
+  }
+}
