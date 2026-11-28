@@ -144,3 +144,13 @@ test('cli: prints summary and writes report', () => {
   const json = JSON.parse(execFileSync(process.execPath, [bin, bankFile, invFile, '--json'], { encoding: 'utf8' }));
   assert.equal(json.summary.matches, 7);
 });
+
+test('options passed as undefined keep their defaults', () => {
+  const tx = readStatement([['Date', 'Narration', 'Credit', 'Debit'], ['02/11/2026', 'ALI', '1,000', '']]).transactions;
+  const rec = readRecords([['Invoice', 'Date', 'Amount'], ['A1', '01/11/2026', '1,000']]).records;
+  const r = reconcile(tx, rec, { tolerance: undefined, daysBefore: undefined, daysAfter: undefined, direction: undefined });
+  assert.equal(r.options.tolerance, 0);
+  assert.equal(r.options.daysAfter, 60);
+  assert.equal(r.options.direction, 'both');
+  assert.equal(r.matches.length, 1);
+});

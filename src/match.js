@@ -138,7 +138,9 @@ function findSubset(items, target, tolerance, minSize, maxSize) {
  * @param {boolean} [options.groups=true]  Look for one-to-many and many-to-one matches
  */
 export function reconcile(transactions, records, options = {}) {
-  const opt = { tolerance: 0, daysBefore: 7, daysAfter: 60, direction: 'both', maxGroup: 4, groups: true, ...options };
+  // Options passed as undefined (e.g. from a form or CLI) keep their defaults.
+  const given = Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
+  const opt = { tolerance: 0, daysBefore: 7, daysAfter: 60, direction: 'both', maxGroup: 4, groups: true, ...given };
   const bank = transactions.filter((t) => directionOk(t, opt));
   const usedBank = new Set();
   const usedRec = new Set();
